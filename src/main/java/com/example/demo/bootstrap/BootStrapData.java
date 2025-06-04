@@ -48,6 +48,8 @@ public class BootStrapData implements CommandLineRunner {
             bathbombs.setInv(10);
             bathbombs.setPrice(8.00);
             bathbombs.setId(201);
+            bathbombs.setMinAmount(1);
+            bathbombs.setMaxAmount(100);
             partRepository.save(bathbombs);
 
             OutsourcedPart beads = new OutsourcedPart();
@@ -56,6 +58,8 @@ public class BootStrapData implements CommandLineRunner {
             beads.setInv(30);
             beads.setPrice(2.00);
             beads.setId(202);
+            beads.setMinAmount(1);
+            beads.setMaxAmount(100);
             outsourcedPartRepository.save(beads);
 
             OutsourcedPart dyecolors = new OutsourcedPart();
@@ -64,6 +68,8 @@ public class BootStrapData implements CommandLineRunner {
             dyecolors.setInv(20);
             dyecolors.setPrice(5.00);
             dyecolors.setId(203);
+            dyecolors.setMinAmount(1);
+            dyecolors.setMaxAmount(100);
             outsourcedPartRepository.save(dyecolors);
 
             OutsourcedPart papersheets = new OutsourcedPart();
@@ -72,6 +78,8 @@ public class BootStrapData implements CommandLineRunner {
             papersheets.setInv(40);
             papersheets.setPrice(2.00);
             papersheets.setId(204);
+            papersheets.setMinAmount(1);
+            papersheets.setMaxAmount(100);
             outsourcedPartRepository.save(papersheets);
 
             OutsourcedPart waxflakes = new OutsourcedPart();
@@ -80,6 +88,8 @@ public class BootStrapData implements CommandLineRunner {
             waxflakes.setInv(25);
             waxflakes.setPrice(6.00);
             waxflakes.setId(205);
+            waxflakes.setMinAmount(1);
+            waxflakes.setMaxAmount(100);
             outsourcedPartRepository.save(waxflakes);
 
 

@@ -29,6 +29,14 @@ public abstract class Part implements Serializable {
     @Min(value = 0, message = "Inventory value must be positive")
     int inv;
 
+    @Column(name = "min_amount")
+    @Min(value = 0, message = "Minimum amount must be positive")
+    int minAmount;
+
+    @Column(name = "max_amount")
+    @Min(value = 0, message = "Maximum amount must be positive")
+    int maxAmount;
+
     @ManyToMany
     @JoinTable(name="product_part", joinColumns = @JoinColumn(name="part_id"),
             inverseJoinColumns=@JoinColumn(name="product_id"))
@@ -48,6 +56,7 @@ public abstract class Part implements Serializable {
         this.name = name;
         this.price = price;
         this.inv = inv;
+
     }
 
     public long getId() {
@@ -89,6 +98,20 @@ public abstract class Part implements Serializable {
     public void setProducts(Set<Product> products) {
         this.products = products;
     }
+
+    public int getMinAmount() {return minAmount;}
+
+    public void setMinAmount(int minAmount) {this.minAmount = minAmount;}
+
+    public int getMaxAmount() {return maxAmount;}
+
+    public void setMaxAmount(int maxAmount) {this.maxAmount = maxAmount;}
+
+
+    public boolean checkAmount() {
+        return inv >= minAmount && inv <= maxAmount;
+    }
+
 
     public String toString(){
         return this.name;

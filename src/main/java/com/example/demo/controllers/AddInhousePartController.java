@@ -39,6 +39,22 @@ public class AddInhousePartController{
     @PostMapping("/showFormAddInPart")
     public String submitForm(@Valid @ModelAttribute("inhousepart") InhousePart part, BindingResult theBindingResult, Model theModel){
         theModel.addAttribute("inhousepart",part);
+
+        if(!part.checkAmount()) {
+            if(part.getInv() < part.getMinAmount()) {
+                theBindingResult.rejectValue("inv", "Low", "Below required minimum amount");
+                return "InhousePartForm";
+
+            }
+        }
+
+
+
+
+
+
+
+
         if(theBindingResult.hasErrors()){
             return "InhousePartForm";
         }

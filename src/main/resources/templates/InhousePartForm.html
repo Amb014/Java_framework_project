@@ -23,6 +23,12 @@
 
     <p><input type="text" th:field="*{partId}" placeholder="Part ID" class="form-control mb-4 col-4"/></p>
 
+    <p><input type="text" path="min" th:field="*{minAmount}" placeholder="Min Inventory" class="form-control mb-4 col-4"/></p>
+    <p th:if="${#fields.hasErrors('minAmount')}" th:errors="*{minAmount}">Minimum Inventory Error</p>
+
+    <p><input type="text" path="max" th:field="*{maxAmount}" placeholder="Max Inventory" class="form-control mb-4 col-4"/></p>
+    <p th:if="${#fields.hasErrors('maxAmount')}" th:errors="*{maxAmount}">Maximum Inventory Error</p>
+
 <p><input type="submit" value="Submit" /></p>
 </form>
 <p><errors path="price" cssClass=""error/><p>

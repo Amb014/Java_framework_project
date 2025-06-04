@@ -242,4 +242,114 @@ public class BuyProductController {
 </html>
 ````
 
-G.
+### G.  Modify the parts to track maximum and minimum inventory by doing the following:
+### Add additional fields to the part entity for maximum and minimum inventory.
+**File Name: part.java**
+**Changes: created 2 new variables for min and max. Created getters and setters**
+**Line Numbers: 32- 38, 102 - 108**
+
+````
+ @Column(name = "min_amount")
+    @Min(value = 0, message = "Minimum amount must be positive")
+    int minAmount;
+
+    @Column(name = "max_amount")
+    @Min(value = 0, message = "Maximum amount must be positive")
+    int maxAmount;
+````
+
+````
+    public int getMinAmount() {return minAmount;}
+
+    public void setMinAmount(int minAmount) {this.minAmount = minAmount;}
+
+    public int getMaxAmount() {return maxAmount;}
+
+    public void setMaxAmount(int maxAmount) {this.maxAmount = maxAmount;}
+````
+### Modify the sample inventory to include the maximum and minimum fields.
+**File Name: bootstrapdata.java**
+**Line Numbers: 51-52, 61-62, 71-72, 81-82, 91-92**
+**Changes: add min and max values to parts - [partname] signifies the part name**
+````
+[partname].setminAmount(1);
+[partname.setMaxAmount(100);
+````
+
+### Add to the InhousePartForm and OutsourcedPartForm forms additional text inputs for the inventory so the user can set the maximum and minimum values.
+**File Name: InhousePartForm.html**
+**Line Numbers: 26-30** 
+**Changes: added 2 fields so the user can manually enter the minimum and maximum inventory amounts**
+````
+<p><input type="text" path="min" th:field="*{minAmount}" placeholder="Min Inventory" class="form-control mb-4 col-4"/></p>
+    <p th:if="${#fields.hasErrors('minAmount')}" th:errors="*{minAmount}">Minimum Inventory Error</p>
+
+    <p><input type="text" path="max" th:field="*{maxAmount}" placeholder="Max Inventory" class="form-control mb-4 col-4"/></p>
+    <p th:if="${#fields.hasErrors('maxAmount')}" th:errors="*{maxAmount}">Maximum Inventory Error</p>
+````
+
+**File Name: OutsourcedPartForm.html**
+**Line Numbers: 25-29**
+**Changes: added 2 fields so the user can manually enter the minimum and maximum inventory amounts**
+
+````
+    <p><input type="text" path="min" th:field="*{minAmount}" placeholder="Min Inventory" class="form-control mb-4 col-4"/></p>
+    <p th:if="${#fields.hasErrors('minAmount')}" th:errors="*{minAmount}">Minimum Inventory Error</p>
+
+    <p><input type="text" path="max" th:field="*{maxAmount}" placeholder="Max Inventory" class="form-control mb-4 col-4"/></p>
+    <p th:if="${#fields.hasErrors('maxAmount')}" th:errors="*{maxAmount}">Maximum Inventory Error</p>
+````
+
+### Rename the file the persistent storage is saved to.
+**File Name: application.properties**
+**Line numbers: line 6**
+**Changes: renamed the file to diy_crafts_101**
+
+````
+spring.datasource.url=jdbc:h2:file:~/diy_crafts_101
+````
+
+### Modify the code to enforce that the inventory is between or at the minimum and maximum value.
+**File Name: part.java**
+**Line Numbers: 111 - 113**
+**Change: created a method checkAmount() to determine if the inventory is within the min and max thresholds.** 
+
+````
+public boolean checkAmount() {
+        return inv >= minAmount && inv <= maxAmount;
+    }
+````
+
+**File Name: AddInhousePartController.java**
+**Line Numbers: 43- 49**
+**Changes: Used the checkAmount() method to check if the inventory amount is within the min and max thresholds.**
+
+````
+if(!part.checkAmount()) {
+            if(part.getInv() < part.getMinAmount()) {
+                theBindingResult.rejectValue("inv", "Low", "Below required minimum amount");
+                return "InhousePartForm";
+
+            }
+        }
+````
+
+**File Name: AddOutsourcedPartController.Java**
+**Line Numbers: 44- 49**
+**Changes: Changes: Used the checkAmount() method to check if the inventory amount is within the min and max thresholds.**
+
+````
+if (!part.checkAmount()) {
+            if (part.getInv() < part.getMinAmount()) {
+                bindingResult.rejectValue("inv", "Low", "Below required minimum amount");
+                return "OutsourcedPartForm";
+            }
+        }
+````
+
+**File Name: mainscreen.html** 
+**Line Numbers: 38 -39, 48 - 39**
+**Changes:  the min and max values are now visible on the table**
+
+
+H. 

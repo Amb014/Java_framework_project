@@ -454,4 +454,6 @@ if(!p.checkAmount()){
     }
 ````
 
-J.
+### J.  Remove the class files for any unused validators in order to clean your code.
+File Name: DeletePartValidator.java 
+Changes: deleted the unused validator file. 

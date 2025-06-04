@@ -137,3 +137,109 @@ public class AboutController {
 
         }
 ````
+
+### F.  Add a “Buy Now” button to your product list. Your “Buy Now” button must meet each of the following parameters:
+### The “Buy Now” button must be next to the buttons that update and delete products.
+**File Name: mainscreen.html**
+**Line Numbers: 85**
+**Change: added the line of code for the buy now button**
+````
+<a th:href="@{/buyProduct(productID=${tempProduct.id})}" class="btn btn-primary btn-sm mb-3">Buy Now</a>
+````
+### The button should decrement the inventory of that product by one. It should not affect the inventory of any of the associated parts.
+**File Name: BuyProductController.java**
+**Line Numbers: all**
+**Change: Added the buy product method to decrement the inventory by 1 and redirect to the confirmationbuyproduct.html page or failedpurchase.html page**
+````
+package com.example.demo.controllers;
+
+import com.example.demo.domain.Product;
+import com.example.demo.repositories.ProductRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
+import java.util.Optional;
+
+
+@Controller
+public class BuyProductController {
+
+    @Autowired
+    private ProductRepository productRepository;
+
+    @GetMapping("/buyProduct")
+    public String buyProduct(@RequestParam("productID") Long theId, Model theModel) {
+        Optional<Product> theProduct = productRepository.findById(theId);
+
+        if (theProduct.isPresent()) {
+            Product product = theProduct.get();
+
+            if (product.getInv() > 0) {
+                product.setInv(product.getInv() - 1);
+                productRepository.save(product);
+
+                return "/confirmationbuyproduct";
+            } else {
+                return "/failedpurchase";
+            }
+
+        } else {
+            return "/failedpurchase";
+        }
+    }
+}
+````
+### Display a message that indicates the success or failure of a purchase.
+**File Name: confirmationbuyproduct.html**
+**File Name: failedpurchase.html**
+**Line Numbers: all**
+**Change: Created html pages to display the successful purchase message and the failed purchase message .**
+````
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Order Confirmation</title>
+</head>
+<body>
+
+<h1>Your order has been placed successfully!</h1>
+
+<p>
+    Thank you for your business!
+</p>
+
+<a href="http://localhost:8080/">Return to Main Screen</a>
+
+
+</body>
+</html>
+````
+````
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Order Confirmation</title>
+</head>
+<body>
+
+<h1>Your purchase failed</h1>
+
+<p>
+    Please try again.
+</p>
+
+<a href="http://localhost:8080/">Return to Main Screen</a>
+
+
+</body>
+</html>
+````
+
+G.

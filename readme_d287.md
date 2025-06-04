@@ -408,3 +408,50 @@ if(!p.checkAmount()){
     return false;
    }
 ````
+
+
+
+### I.  Add at least two unit tests for the maximum and minimum fields to the PartTest class in the test package.
+**File Name: PartTest.java**
+**Line Numbers: 130 -164**
+**Changes: created 4 unit tests for the minimum and maximum inventory getters and setters** 
+
+````
+    @Test
+    void getMinAmount() {
+        int min_value=5;
+        partIn.setMinAmount(min_value);
+        assertEquals(min_value,partIn.getMinAmount());
+        partOut.setMinAmount(min_value);
+        assertEquals(min_value,partOut.getMinAmount());
+    }
+
+    @Test
+    void setMinAmount() {
+        int min_value=5;
+        partIn.setMinAmount(min_value);
+        assertEquals(min_value,partIn.getMinAmount());
+        partOut.setMinAmount(min_value);
+        assertEquals(min_value,partOut.getMinAmount());
+    }
+
+    @Test
+    void getMaxAmount() {
+        int max_value=98;
+        partIn.setMaxAmount(max_value);
+        assertEquals(max_value,partIn.getMaxAmount());
+        partOut.setMaxAmount(max_value);
+        assertEquals(max_value,partOut.getMaxAmount());
+    }
+
+    @Test
+    void setMaxAmount() {
+        int max_value=98;
+        partIn.setMaxAmount(max_value);
+        assertEquals(max_value,partIn.getMaxAmount());
+        partOut.setMaxAmount(max_value);
+        assertEquals(max_value,partOut.getMaxAmount());
+    }
+````
+
+J.

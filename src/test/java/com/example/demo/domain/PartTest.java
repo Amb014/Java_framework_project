@@ -128,6 +128,42 @@ class PartTest {
     }
 
     @Test
+    void getMinAmount() {
+        int min_value=5;
+        partIn.setMinAmount(min_value);
+        assertEquals(min_value,partIn.getMinAmount());
+        partOut.setMinAmount(min_value);
+        assertEquals(min_value,partOut.getMinAmount());
+    }
+
+    @Test
+    void setMinAmount() {
+        int min_value=5;
+        partIn.setMinAmount(min_value);
+        assertEquals(min_value,partIn.getMinAmount());
+        partOut.setMinAmount(min_value);
+        assertEquals(min_value,partOut.getMinAmount());
+    }
+
+    @Test
+    void getMaxAmount() {
+        int max_value=98;
+        partIn.setMaxAmount(max_value);
+        assertEquals(max_value,partIn.getMaxAmount());
+        partOut.setMaxAmount(max_value);
+        assertEquals(max_value,partOut.getMaxAmount());
+    }
+
+    @Test
+    void setMaxAmount() {
+        int max_value=98;
+        partIn.setMaxAmount(max_value);
+        assertEquals(max_value,partIn.getMaxAmount());
+        partOut.setMaxAmount(max_value);
+        assertEquals(max_value,partOut.getMaxAmount());
+    }
+
+    @Test
     void testToString() {
         String name="test inhouse part";
         partIn.setName(name);

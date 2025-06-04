@@ -46,13 +46,14 @@ public class AddInhousePartController{
                 return "InhousePartForm";
 
             }
+
+            if(part.getInv() > part.getMaxAmount()) {
+                theBindingResult.rejectValue("inv", "High", "Above maximum amount");
+                return "InhousePartForm";
+            }
+            theBindingResult.rejectValue("inv", "Invalid", "Invalid amount");
+            return "InhousePartForm";
         }
-
-
-
-
-
-
 
 
         if(theBindingResult.hasErrors()){

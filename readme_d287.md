@@ -352,4 +352,59 @@ if (!part.checkAmount()) {
 **Changes:  the min and max values are now visible on the table**
 
 
-H. 
+### H.  Add validation for between or at the maximum and minimum fields. The validation must include the following:
+
+•  Display error messages for low inventory when adding and updating parts if the inventory is less than the minimum number of parts.
+•  Display error messages for low inventory when adding and updating products lowers the part inventory below the minimum.
+•  Display error messages when adding and updating parts if the inventory is greater than the maximum.
+
+**File Name: AddInhousePartController.java**
+**Line Numbers: 43 -56**
+**Changes: added if statements that would display an error message based off the inventory amount and where it falls within the min and max threshold.** 
+````
+if(!part.checkAmount()) {
+            if(part.getInv() < part.getMinAmount()) {
+                theBindingResult.rejectValue("inv", "Low", "Below required minimum amount");
+                return "InhousePartForm";
+
+            }
+
+            if(part.getInv() > part.getMaxAmount()) {
+                theBindingResult.rejectValue("inv", "High", "Above maximum amount");
+                return "InhousePartForm";
+            }
+            theBindingResult.rejectValue("inv", "Invalid", "Invalid amount");
+            return "InhousePartForm";
+        }
+       
+ ````
+
+**File Name: AddOutsourcedPartController.java**
+**Line Numbers: 44- 56**
+**Changes: added if statements that would display an error message based off the inventory amount and where it falls within the min and max threshold.** 
+````
+ if (!part.checkAmount()) {
+            if (part.getInv() < part.getMinAmount()) {
+                bindingResult.rejectValue("inv", "Low", "Below required minimum amount");
+                return "OutsourcedPartForm";
+            }
+
+            if (part.getInv() > part.getMaxAmount()) {
+                bindingResult.rejectValue("inv", "High", "Above required maximum amount");
+                return "OutsourcedPartForm";
+            }
+            bindingResult.rejectValue("inv", "Invalid", "Invalid amount");
+            return "OutsourcedPartForm";
+        }
+````
+
+
+**File Name: EnufPartsValidator.java**
+**Line Numbers: 37 -39**
+**Changes: the checkAmoount method is used to validate the amount of inventory entered and determine where it falls within the min and max threshold.** 
+
+````
+if(!p.checkAmount()){
+    return false;
+   }
+````

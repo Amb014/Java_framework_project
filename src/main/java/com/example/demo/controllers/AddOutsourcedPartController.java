@@ -46,8 +46,14 @@ public class AddOutsourcedPartController {
                 bindingResult.rejectValue("inv", "Low", "Below required minimum amount");
                 return "OutsourcedPartForm";
             }
-        }
 
+            if (part.getInv() > part.getMaxAmount()) {
+                bindingResult.rejectValue("inv", "High", "Above required maximum amount");
+                return "OutsourcedPartForm";
+            }
+            bindingResult.rejectValue("inv", "Invalid", "Invalid amount");
+            return "OutsourcedPartForm";
+        }
 
             if (bindingResult.hasErrors()) {
                 return "OutsourcedPartForm";

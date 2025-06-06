@@ -70,6 +70,14 @@ public class AboutController {
 }
 ````
 
+File Name: mainscreen.html
+Line Number: 94
+Change: Added the About us button to the mainscreen
+
+````
+<a th:href="@{/about}" class="btn btn-primary btn-sm mb-3">About Us</a>
+````
+
 ### E.  Add a sample inventory appropriate for your chosen store to the application. You should have five parts and five products in your sample inventory and should not overwrite existing data in the database.
 **File Name: bootstrapdata.java**
 **Line Numbers: 44 - 101**

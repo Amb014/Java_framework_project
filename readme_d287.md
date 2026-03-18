@@ -1,3 +1,10 @@
+### In this project, I enhanced a pre-existing Spring Boot based inventory management system by completing a series of tasks. ###
+
+
+
+
+
+
 ### C.  Customize the HTML user interface for your customer’s application. The user interface should include the shop name, the product names, and the names of the parts.
 **File Name: mainscreen.html**
 **Line Numbers: 14, 19, 21, 53**
